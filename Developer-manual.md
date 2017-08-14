@@ -3,6 +3,10 @@
 Tools for importing data from a sensor directly on the istSOS server. 
 istSOS is a python based server for maintaining sensor observation services. 
 
+On istSOS you can manage and dispatch your sensor data with graphical user interface or through python scripts. istSOS works as a storage of your data as well as a medium for visualizing or analyzes. 
+
+What does mean SOS? It's sensor observation service, an OGC format standard for providing sensor observation data and even for some operations with them.
+
 ------------------
 
 ## Getting started
@@ -16,24 +20,31 @@ A python based server for maintaining sensor observation services. On istSOS
 you can manage and dispatch your sensor data with graphical user interface or
 through python scripts. 
 
-What does mean SOS? It's sensor observation service, an OGC format standard for
-providing sensor observation data and even for some operations with them. 
+See the project documentation [here](http://istsos.org/en/latest/doc/)[1]. 
 
 ### PostgreSQL
 
 Object-relational database management system working with a database server. 
 
+See the project documentation [here](https://www.postgresql.org/docs/)[2]. 
+
 ### PostGIS
 
 PostgreSQL support for geographic data. 
+
+See the project documentation [here](http://postgis.net/documentation/)[3]. 
 
 ### pgAdmin
 
 Graphical user interface for PostgreSQL. 
 
+See the project documentation [here](https://www.pgadmin.org/docs/)[4]. 
+
 ### Apache
 
 Server providing HTTP services. 
+
+See the project documentation [here](https://httpd.apache.org/docs/)[5]. 
 
 ### libapache2-mod-wsgi
 
@@ -251,3 +262,12 @@ Insert ST: myprocedure
 > **TIP:** You can also use `-d` flag, parameter `-file_extension=csv` and
 `-path=/home/user/Documents/myprocedure` in `convert2dat.py` to parse all
 `.csv`files beginning at `myprocedure` in the `Documents` folder.
+
+## References:
+
+[1] http://istsos.org/en/latest/doc/
+[2] https://www.postgresql.org/docs/
+[3] http://postgis.net/documentation/
+[4] https://www.pgadmin.org/docs/
+[5] https://httpd.apache.org/docs/
+[6] 
