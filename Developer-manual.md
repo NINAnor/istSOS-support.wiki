@@ -7,6 +7,11 @@ On istSOS you can manage and dispatch your sensor data with graphical user inter
 
 What does mean SOS? It's sensor observation service, an OGC format standard for providing sensor observation data and even for some operations with them.
 
+SOS standard has very special vocabulary. So let's explain what all those strange words means:
+ * Service = Type of logger device (Temperatur logger, Moisture logger... )
+ * Offering = Grouping unit for procedures (e.g. Project)
+ * Procedure = Individual sensor or other individual device writing measurements
+
 ------------------
 
 ## Getting started
@@ -63,6 +68,23 @@ See the project documentation [here](http://initd.org/psycopg/docs/)[7].
 ## How to use these tools? 
 
 Manuals are written for Linux OS. 
+
+### Make your server prepared for the data
+
+Before you start your data loading, you have to make your server prepared for them. It means that you need some server, some service(s) on that server, some offering(s) in those services and procedure(s) in those offerings. 
+
+You have to do it manually in the web interface (or most of that). The best way is to follow [the official istSOS manual](http://istsos.org/en/latest/doc/services.html)[8]. Or it is at least the best way until you get to the procedures registration, because this step can be done in much faster way using automatized python scripts. 
+
+For procedures registration with `procedures2istsos`, you have to have prepare an geometry index file for procedures and procedures themselves. One geometry index file template prepared for NINA templogger service can be found [here in the repository](https://github.com/NINAnor/istSOS-support/blob/master/metadata/geometry_index.csv). 
+
+Then, you just have to run the script with your own parameters (instead of asterisks):
+```
+python procedures2istsos.py -path=* -url=* --help
+```
+
+> **TIP:** Need help? Don't know what these parameters mean? No problem, just
+run this command:
+```python procedures2istsos.py --help```
 
 ### Quick way using bash script
 
@@ -276,3 +298,4 @@ Insert ST: myprocedure
 [5] https://httpd.apache.org/docs/  
 [6] https://packages.debian.org/wheezy/libapache2-mod-wsgi  
 [7] http://initd.org/psycopg/docs/
+[8] http://istsos.org/en/latest/doc/services.html
