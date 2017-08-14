@@ -69,6 +69,22 @@ See the project documentation [here](http://initd.org/psycopg/docs/)[7].
 
 Manuals are written for Linux OS. 
 
+### Clone this repository
+
+To use these tools, you have to clone this repository to your machine, it means make a copy of this repository on your local computer.
+
+It can be done by one simple command ran from your desired folder:
+```
+git clone https://github.com/NINAnor/istSOS-support.git
+```
+
+Go to the new directory `istSOS-support`. Mostly:
+```
+cd istSOS-support
+```
+
+Then you can run freely all the scripts from this place. 
+
 ### Make your server prepared for the data
 
 Before you start your data loading, you have to make your server prepared for them. It means that you need some server, some service(s) on that server, some offering(s) in those services and procedure(s) in those offerings. 
@@ -87,16 +103,6 @@ run this command:
 ```python procedures2istsos.py --help```
 
 ### Quick way using bash script
-
-Clone this github repository to your computer:
-```
-git clone https://github.com/NINAnor/istSOS-support.git
-```
-
-Go to the new directory `istSOS-support`. Mostly:
-```
-cd istSOS-support
-```
 
 Run shell script with your own parameters (instead of asterisks):
 ```
