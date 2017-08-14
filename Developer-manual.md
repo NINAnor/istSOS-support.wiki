@@ -269,10 +269,10 @@ Insert ST: myprocedure
 
 ## References:
 
-[1] http://istsos.org/en/latest/doc/
-[2] https://www.postgresql.org/docs/
-[3] http://postgis.net/documentation/
-[4] https://www.pgadmin.org/docs/
-[5] https://httpd.apache.org/docs/
-[6] https://packages.debian.org/wheezy/libapache2-mod-wsgi
+[1] http://istsos.org/en/latest/doc/  
+[2] https://www.postgresql.org/docs/  
+[3] http://postgis.net/documentation/  
+[4] https://www.pgadmin.org/docs/  
+[5] https://httpd.apache.org/docs/  
+[6] https://packages.debian.org/wheezy/libapache2-mod-wsgi  
 [7] http://initd.org/psycopg/docs/
