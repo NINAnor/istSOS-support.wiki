@@ -48,11 +48,15 @@ See the project documentation [here](https://httpd.apache.org/docs/)[5].
 
 ### libapache2-mod-wsgi
 
-Python WSGI module for Apache. 
+Python WSGI (interface between web server software and web applications) module for Apache. 
+
+See the project documentation [here](https://packages.debian.org/wheezy/libapache2-mod-wsgi)[6]. 
 
 ### psycopg2
 
 Python interface for PostgreSQL.
+
+See the project documentation [here](http://initd.org/psycopg/docs/)[7]. 
 
 --------------------------
 
@@ -270,4 +274,5 @@ Insert ST: myprocedure
 [3] http://postgis.net/documentation/
 [4] https://www.pgadmin.org/docs/
 [5] https://httpd.apache.org/docs/
-[6] 
+[6] https://packages.debian.org/wheezy/libapache2-mod-wsgi
+[7] http://initd.org/psycopg/docs/
