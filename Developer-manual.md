@@ -69,6 +69,12 @@ See the project documentation [here](http://initd.org/psycopg/docs/)[7].
 
 Manuals are written for Linux OS. 
 
+### Data format
+
+Your data are expected to come in some format and architecture. If you think your format should be also supported and you can't retype your data into supported format, please feel free to open an issue for that. 
+
+**TODO: Make a template of data structure**
+
 ### Clone this repository
 
 To use these tools, you have to clone this repository to your machine, it means make a copy of this repository on your local computer.
@@ -303,5 +309,5 @@ Insert ST: myprocedure
 [4] https://www.pgadmin.org/docs/  
 [5] https://httpd.apache.org/docs/  
 [6] https://packages.debian.org/wheezy/libapache2-mod-wsgi  
-[7] http://initd.org/psycopg/docs/
+[7] http://initd.org/psycopg/docs/  
 [8] http://istsos.org/en/latest/doc/services.html
