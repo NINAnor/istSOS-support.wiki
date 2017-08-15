@@ -1,4 +1,4 @@
-## What's that? 
+# What's that? 
 
 Tools for importing data from a sensor directly on the istSOS server. 
 istSOS is a python based server for maintaining sensor observation services. 
@@ -14,12 +14,12 @@ SOS standard has very special vocabulary. So let's explain what all those strang
 
 ------------------
 
-## Getting started
+# Getting started
 
 What you need and what shall you have installed before you start your work with
 istSOS? 
 
-### istSOS
+## istSOS
 
 A python based server for maintaining sensor observation services. On istSOS
 you can manage and dispatch your sensor data with graphical user interface or
@@ -27,37 +27,37 @@ through python scripts.
 
 See the project documentation [here](http://istsos.org/en/latest/doc/)[1]. 
 
-### PostgreSQL
+## PostgreSQL
 
 Object-relational database management system working with a database server. 
 
 See the project documentation [here](https://www.postgresql.org/docs/)[2]. 
 
-### PostGIS
+## PostGIS
 
 PostgreSQL support for geographic data. 
 
 See the project documentation [here](http://postgis.net/documentation/)[3]. 
 
-### pgAdmin
+## pgAdmin
 
 Graphical user interface for PostgreSQL. 
 
 See the project documentation [here](https://www.pgadmin.org/docs/)[4]. 
 
-### Apache
+## Apache
 
 Server providing HTTP services. 
 
 See the project documentation [here](https://httpd.apache.org/docs/)[5]. 
 
-### libapache2-mod-wsgi
+## libapache2-mod-wsgi
 
 Python WSGI (interface between web server software and web applications) module for Apache. 
 
 See the project documentation [here](https://packages.debian.org/wheezy/libapache2-mod-wsgi)[6]. 
 
-### psycopg2
+## psycopg2
 
 Python interface for PostgreSQL.
 
@@ -65,15 +65,15 @@ See the project documentation [here](http://initd.org/psycopg/docs/)[7].
 
 --------------------------
 
-## How to use these tools? 
+# How to use these tools? 
 
 Manuals are written for Linux OS. 
 
-### Data format
+## Data format
 
 Your data are expected to come in some format and architecture. If you think your format should be also supported and you can't retype your data into supported format, please feel free to open an issue for that. 
 
-#### Data structure:
+### Data structure:
 ```
 service  
 │
@@ -104,7 +104,7 @@ service offering location
 > **NOTE:** If your location is more than one word, please divide them with spaces or minuses.  
 > **NOTE:** The name SD2017.SWD is not required. It is required only to hold this structure of data archiving. 
 
-#### INDEX file
+### INDEX file
 
 If using templogger device, your data should contain also `INDEX.SWD`. The contain of this file should look similar to this:
 ```
@@ -117,7 +117,7 @@ TMP Temperature (*F)
 HMD RH (%)
 ```
 
-#### Observations file example
+### Observations file example
 ```
 T2	Temperature (*F)	RH (%)
 	*F	%
@@ -132,7 +132,7 @@ T2	Temperature (*F)	RH (%)
 > **NOTE:** You can use dot or commas as a decimal point.  
 > **NOTE:** Tabulators are used as delimiters. 
 
-### Clone this repository
+## Clone this repository
 
 To use these tools, you have to clone this repository to your machine, it means make a copy of this repository on your local computer.
 
@@ -148,7 +148,7 @@ cd istSOS-support
 
 Then you can run freely all the scripts from this place. 
 
-### Make your server prepared for the data
+## Make your server prepared for the data
 
 Before you start your data loading, you have to make your server prepared for them. It means that you need some server, some service(s) on that server, some offering(s) in those services and procedure(s) in those offerings. 
 
@@ -165,7 +165,7 @@ python procedures2istsos.py -path=* -url=* --help
 run this command:
 ```python procedures2istsos.py --help```
 
-### The quick method: using data2istsos
+## The quick method: using data2istsos
 
 Run python script with your own parameters (instead of asterisks):
 ```
@@ -183,7 +183,7 @@ don't wish to preserve them, just use `-f` flag.
 run this command:
 ```python data2istsos.py --help```
 
-### The slower method or what are intermediate steps?
+## The slower method or what are intermediate steps?
 
 Firstly, you have to convert your observations into `.dat` files. Simply run this python script with your own parameters (instead of asterisks):
 ```
@@ -217,12 +217,12 @@ run one of these commands:
 
 ---------------------------------------
 
-## Yes, but what to do with those data?
+# Yes, but what to do with those data?
 
 You can just store them. Or you can do some analyzes above them. How? And which
 analyzes?
 
-### Using istSOS
+## Using istSOS
 
 You can visualize your data on the istSOS server in the form of charts or maps
 using the
@@ -234,7 +234,7 @@ modified observations like [here](http://istsos.org/en/latest/doc/getobs.html)[1
 
 Everything offer also aggregations and other data management.
 
-### Using GRASS GIS
+## Using GRASS GIS
 
 Yes, handling everything online is really cool. But sometimes you need more
 sophisticated tools, more specific environment, more and more things. In these
@@ -274,13 +274,13 @@ other format and work with them for example in QGIS).
 
 ----------
 
-## Example:
+# Example:
 
 Still not sure how to use it? Or do you just want to see some example? No problem, just visit [the example page](https://github.com/NINAnor/istSOS-support/wiki/Example). 
 
 --------------
 
-## References:
+# References:
 
 [1] http://istsos.org/en/latest/doc/  
 [2] https://www.postgresql.org/docs/  
