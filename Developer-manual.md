@@ -73,7 +73,64 @@ Manuals are written for Linux OS.
 
 Your data are expected to come in some format and architecture. If you think your format should be also supported and you can't retype your data into supported format, please feel free to open an issue for that. 
 
-**TODO: Make a template of data structure**
+#### Data structure:
+```
+service  
+│
+└───service offering location
+│   └───procedure
+│       │   INDEX.SWD
+│       │   SD201701.SWD
+│       │   SD201702.SWD
+│       │   ...
+│   
+└───service offering location
+    └───procedure
+        │   INDEX.SWD
+        │   SD201701.SWD
+        │   SD201702.SWD
+        │   ...
+```  
+or just
+```
+service offering location
+└───procedure
+        │   INDEX.SWD
+        │   SD201701.SWD
+        │   SD201702.SWD
+        │   ...
+```
+
+> **NOTE:** If your location is more than one word, please divide them with spaces or minuses.  
+> **NOTE:** The name SD2017.SWD is not required. It is required only to hold this structure of data archiving. 
+
+#### INDEX file
+
+If using templogger device, your data should contain also `INDEX.SWD`. The contain of this file should look similar to this:
+```
+SIGN ObservedPropertyName (unit of measuring)
+```
+
+For example:
+```
+TMP Temperature (*F)
+HMD RH (%)
+```
+
+#### Observations file example
+```
+T2	Temperature (*F)	RH (%)
+	*F	%
+	TMP	HMD
+2011-11-01 01:31	38,5	109,9
+2011-11-01 03:31	39,4	109,4
+2011-11-01 05:31	39,4	109,9
+2011-11-01 07:31	40,5	109,9
+```
+
+> **NOTE:** The first mark (T2) is a name of the procedure (must correspond with a folder name where it is located).  
+> **NOTE:** You can use dot or commas as a decimal point.  
+> **NOTE:** Tabulators are used as delimiters. 
 
 ### Clone this repository
 
@@ -121,8 +178,7 @@ If you got messages saying  `> Insert observation success: True`, your
 data were imported and everything was OK. 
 
 > **NOTE:** A `.dat` files were created in your file directories. If you
-don't wish to preserve them, just use `-f` flag.
-
+don't wish to preserve them, just use `-f` flag.  
 > **TIP:** Need help? Don't know what these parameters mean? No problem, just
 run this command:
 ```python data2istsos.py --help```
@@ -151,11 +207,9 @@ If you got message saying  `> Insert observation success: True`, your
 data were imported and everything was OK. 
 
 > **NOTE:** A `.dat` file(s) was (were) created in your file directory. If you
-wish to delete it, you have to do it yourself.
-
+wish to delete it, you have to do it yourself.  
 > **NOTE:** This method can parse only one directory, without subdirectories. To
-save time, it is recommended to use the first way. 
-
+save time, it is recommended to use the first way.  
 > **TIP:** Need help? Don't know what these parameters mean? No problem, just
 run one of these commands:
 ```python convert2dat.py --help``` or
