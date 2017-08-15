@@ -234,6 +234,15 @@ modified observations like [here](http://istsos.org/en/latest/doc/getobs.html)[1
 
 Everything offer also aggregations and other data management.
 
+Procedures overview in a map:  
+[[images/istsos-map.png]]
+
+Visualization of selected procedures in a chart:  
+[[images/istsos-chart.png]]
+
+And in a chart for selected time range:  
+[[images/istsos-chart2.png]]
+
 ## Using GRASS GIS
 
 Yes, handling everything online is really cool. But sometimes you need more
