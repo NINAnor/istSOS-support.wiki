@@ -108,42 +108,34 @@ python procedures2istsos.py -path=* -url=* --help
 run this command:
 ```python procedures2istsos.py --help```
 
-### Quick way using bash script
-
-Run shell script with your own parameters (instead of asterisks):
-```
-bash import2istsos.sh file_path=* observation_columns=* timestamp_column=* timestamp_format=* url=* service=* offering=* procedure=*
-```
-
-If you got message saying  `> Insert observation success: True`, your
-data were imported and everything was OK. 
-
-> **NOTE:** A `.dat` file(s) was (were) created in your file directory. If you
-wish to delete it, you have to do it yourself.
-
-> **TIP:** Need help? Don't know what these parameters mean? No problem, just
-run this command:
-```bash import2istsos.sh --help```
-
-### Slower, but more thorough and much cooler way
-
-Clone this github repository to your computer:
-```
-git clone https://github.com/NINAnor/istSOS-support.git
-```
-
-Go to the new directory `istSOS-support`. Mostly:
-```
-cd istSOS-support
-```
+### The quick method: using data2istsos
 
 Run python script with your own parameters (instead of asterisks):
 ```
-python convert2dat.py -path=* -observation_columns=* -timestamp_column=* -timestamp_format=*
+python data2istsos.py -path=* -device_type=* -url=* -u
+```
+
+This command will upload all observations in your path to corresponding procedures on your server.
+
+If you got messages saying  `> Insert observation success: True`, your
+data were imported and everything was OK. 
+
+> **NOTE:** A `.dat` files were created in your file directories. If you
+don't wish to preserve them, just use `-f` flag.
+
+> **TIP:** Need help? Don't know what these parameters mean? No problem, just
+run this command:
+```python data2istsos.py --help```
+
+### The slower method or what are intermediate steps?
+
+Firstly, you have to convert your observations into `.dat` files. Simply run this python script with your own parameters (instead of asterisks):
+```
+python convert2dat.py -path=* -timestamp_column=* -timestamp_format=* -d -t
 ```
 
 If there is no warning message, your data were converted into istSOS
-acceptable format in .dat file in the same directory as your original file was.
+acceptable format in `.dat` file in the same directory as your original file was.
 
 Now go to the istSOS directory. Mostly: 
 ```
@@ -161,6 +153,9 @@ data were imported and everything was OK.
 > **NOTE:** A `.dat` file(s) was (were) created in your file directory. If you
 wish to delete it, you have to do it yourself.
 
+> **NOTE:** This method can parse only one directory, without subdirectories. To
+save time, it is recommended to use the first way. 
+
 > **TIP:** Need help? Don't know what these parameters mean? No problem, just
 run one of these commands:
 ```python convert2dat.py --help``` or
@@ -175,13 +170,13 @@ analyzes?
 
 ### Using istSOS
 
-You can visualize your data on the istSOS serverin the form of charts or maps
+You can visualize your data on the istSOS server in the form of charts or maps
 using the
-[data viewer](http://istsos.org/en/latest/doc/getobs.html#using-the-data-viewer).
+[data viewer](http://istsos.org/en/latest/doc/getobs.html#using-the-data-viewer)[9].
 You can also visualize them with more advanced approach - adjust maps according
 to your needs following
-[this manual](http://istsos.org/en/latest/doc/mapping.html) or you can get
-modified observations like [here](http://istsos.org/en/latest/doc/getobs.html).
+[this manual](http://istsos.org/en/latest/doc/mapping.html)[10] or you can get
+modified observations like [here](http://istsos.org/en/latest/doc/getobs.html)[11].
 
 Everything offer also aggregations and other data management.
 
@@ -193,20 +188,24 @@ cases, there is also a possibility to use GRASS GIS.
 
 Firstly, you must extract data from your istSOS server and import them into
 GRASS GIS. So start GRASS GIS. Then you can import data directly from istSOS
-right now in three ways using AddOns from
-[this repository](http://github.com/pesekon2/GRASS-GIS-SOS-tools).
+right now in four ways using AddOns from
+[this repository](http://github.com/pesekon2/GRASS-GIS-SOS-tools)[12].
 
 Import an offering as a vector map with layer for each observed property:
 ```
 v.in.sos url=* output=* offering=*
 ```
-Import an offering as a set of raster maps for each timestamps:
+Import an offering as a set of raster maps for each timestamp:
 ```
 r.in.sos url=* output=* offering=*
 ```
-Import an offering as time series of vector layers for each observed property:
+Import an offering as spatio temporal vector dataset for each observed property:
 ```
 t.vect.in.sos url=* output=* offering=*
+```
+Import an offering as spatio temporal raster dataset for each observed property:
+```
+t.rast.in.sos url=* output=* offering=*
 ```
 
 All these AddOns have of course their own helps by typing command:
@@ -310,4 +309,8 @@ Insert ST: myprocedure
 [5] https://httpd.apache.org/docs/  
 [6] https://packages.debian.org/wheezy/libapache2-mod-wsgi  
 [7] http://initd.org/psycopg/docs/  
-[8] http://istsos.org/en/latest/doc/services.html
+[8] http://istsos.org/en/latest/doc/services.html  
+[9] http://istsos.org/en/latest/doc/getobs.html#using-the-data-viewer  
+[10] http://istsos.org/en/latest/doc/mapping.html  
+[11] http://istsos.org/en/latest/doc/getobs.html  
+[12] http://github.com/pesekon2/GRASS-GIS-SOS-tools
