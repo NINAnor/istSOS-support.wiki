@@ -5,7 +5,7 @@ We have sensors in the field - in Trondheim, Prague and Torino. Every of them is
  * Prague: Only offering lemenplott
  * Torino: Only offering templogstasjoner
 
-We have our server with address `http://ninistsos01.nina.no/istsos/` which we can modify from address [http://ninistsos01.nina.no/istsos/](http://ninistsos01.nina.no/istsos/). We have received our data (see them in **the demo folder**) and now we would like to upload them on our istSOS server to work with them. 
+We have our server with address `http://ninistsos01.nina.no/istsos/` which we can modify from address [http://ninistsos01.nina.no/istsos/admin/](http://ninistsos01.nina.no/istsos/admin/). We have received our data (see them in **the demo folder**) and now we would like to upload them on our istSOS server to work with them. 
 
 ----------
 
