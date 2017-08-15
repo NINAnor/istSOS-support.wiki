@@ -1,4 +1,4 @@
-## What's that? 
+# What's that? 
 
 Tools for importing data from a sensor directly on the istSOS server. 
 istSOS is a python based server for maintaining sensor observation services. 
@@ -14,15 +14,15 @@ SOS standard has very special vocabulary. So let's explain what all those strang
 
 --------------------------
 
-## How to use these tools? 
+# How to use these tools? 
 
 Manuals are written for Linux OS. 
 
-### Data format
+## Data format
 
 Your data are expected to come in some format and architecture. If you think your format should be also supported and you can't retype your data into supported format, please feel free to open an issue for that. 
 
-#### Data structure:
+### Data structure:
 ```
 service  
 │
@@ -53,7 +53,7 @@ service offering location
 > **NOTE:** If your location is more than one word, please divide them with spaces or minuses.  
 > **NOTE:** The name SD2017.SWD is not required. It is required only to hold this structure of data archiving. 
 
-#### INDEX file
+### INDEX file
 
 If using templogger device, your data should contain also `INDEX.SWD`. The contain of this file should look similar to this:
 ```
@@ -66,7 +66,7 @@ TMP Temperature (*F)
 HMD RH (%)
 ```
 
-#### Observations file example
+### Observations file example
 ```
 T2	Temperature (*F)	RH (%)
 	*F	%
@@ -81,7 +81,7 @@ T2	Temperature (*F)	RH (%)
 > **NOTE:** You can use dot or commas as a decimal point.  
 > **NOTE:** Tabulators are used as delimiters. 
 
-### Clone this repository
+## Clone this repository
 
 To use these tools, you have to clone this repository to your machine, it means make a copy of this repository on your local computer.
 
@@ -97,7 +97,7 @@ cd istSOS-support
 
 Then you can run freely all the scripts from this place. 
 
-### Make your server prepared for the data
+## Make your server prepared for the data
 
 Before you start your data loading, you have to make your server prepared for them. It means that you need some server, some service(s) on that server, some offering(s) in those services and procedure(s) in those offerings. 
 
@@ -114,7 +114,7 @@ python procedures2istsos.py -path=* -url=* --help
 run this command:
 ```python procedures2istsos.py --help```
 
-### Let's feed the server using data2istsos
+## Let's feed the server using data2istsos
 
 Run python script with your own parameters (instead of asterisks):
 ```
@@ -134,12 +134,12 @@ run this command:
 
 ---------------------------------------
 
-## Yes, but what to do with those data?
+# Yes, but what to do with those data?
 
 You can just store them. Or you can do some analyzes above them. How? And which
 analyzes?
 
-### Using istSOS
+## Using istSOS
 
 You can visualize your data on the istSOS server in the form of charts or maps
 using the
@@ -151,7 +151,7 @@ modified observations like [here](http://istsos.org/en/latest/doc/getobs.html)[4
 
 Everything offer also aggregations and other data management.
 
-### Using GRASS GIS
+## Using GRASS GIS
 
 Yes, handling everything online is really cool. But sometimes you need more
 sophisticated tools, more specific environment, more and more things. In these
@@ -191,13 +191,13 @@ other format and work with them for example in QGIS).
 
 ----------
 
-## Example:
+# Example:
 
 Still not sure how to use it? Or do you just want to see some example? No problem, just visit [the example page](https://github.com/NINAnor/istSOS-support/wiki/Example). 
 
 --------------
 
-## References:
+# References:
 
 [1] http://istsos.org/en/latest/doc/services.html  
 [2] http://istsos.org/en/latest/doc/getobs.html#using-the-data-viewer  
