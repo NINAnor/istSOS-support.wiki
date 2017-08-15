@@ -1,4 +1,23 @@
-## Example of tools usage
+# What do we want to do?
+
+We have sensors in the field - in Trondheim, Prague and Torino. Every of them is used for different offerings:
+ * Trondheim: Offerings høydegradient and lemenplott
+ * Prague: Only offering lemenplott
+ * Torino: Only offering templogstasjoner
+
+We have our server with address `http://ninistsos01.nina.no/istsos/` which we can modify from address [http://ninistsos01.nina.no/istsos/](http://ninistsos01.nina.no/istsos/). We have received our data (see them in **the demo folder**) and now we would like to upload them on our istSOS server to work with them. 
+
+----------
+
+# Workflow
+
+## Server preparation
+
+## Data upload
+
+------------------
+
+**TODO: Drop the rest**
 
 I want to upload ids and temperatures to the server `localhost/istsos/`, on
 service `myservice` and offering `temporary`. 
