@@ -5,94 +5,76 @@ We have sensors in the field - in Trondheim, Prague and Torino. Every of them is
  * Prague: Only offering lemenplott
  * Torino: Only offering templogstasjoner
 
-We have our server with address `http://ninistsos01.nina.no/istsos/` which we can modify from address [http://ninistsos01.nina.no/istsos/admin/](http://ninistsos01.nina.no/istsos/admin/). We have received our data (see them in **the demo folder**) and now we would like to upload them on our istSOS server to work with them. 
+We have our server with address `http://ninistsos01.nina.no/istsos/` which we can modify from address [http://ninistsos01.nina.no/istsos/admin/](http://ninistsos01.nina.no/istsos/admin/). We have received our data (see them in [the demo folder](https://github.com/NINAnor/istSOS-support/tree/master/demo/demo-sample-service)) and now we would like to upload them on our istSOS server to work with them. 
 
 ----------
 
 # Workflow
 
+## Clone this repository
+
+We can clone this repository simply by this command ran from your desired folder:
+```
+git clone https://github.com/NINAnor/istSOS-support.git
+```
+
+Go to the new directory `istSOS-support`. Mostly:
+```
+cd istSOS-support
+```
+
+All mentioned scripts will be run from this directory. 
+
 ## Server preparation
+
+Firstly, we have to set up our server. Create our desired service (`demo`), upload our procedures and match them with our offerings (`hoydegradient`, `lemenplott` and `templogstasjoner`). 
+
+### New service
+
+You can create new service on the address [http://ninistsos01.nina.no/istsos/admin/](http://ninistsos01.nina.no/istsos/admin/). Just enter, go to the `New service` tab and insert name `demo` and a desired EPSG (`32632` for Norway). Then you should see this in the status tab:  
+**TODO: PICTURE WITH SERVICE **
+
+### Procedures upload
+
+Because our procedures contain not standardized observed properties, we have to make the server ready for them. 
+
+From the `services` combobox choose the desired service (`demo`) and go to the `Observed properties` tab.  
+**TODO: Picture with ObsProp TAB**
+
+There just click `New` and fill it as you need to. In our case, we need to create `Temperature` and `RH` properties (you can find them in  `INDEX.SWD` files).  
+**TODO: PICTURES WITH INSERTIONS**
+
+Now you can finally import your procedures.  
+Just run this command:
+```
+python procedures2istsos.py -path=demo/demo-sample-service/ -url=http://ninistsos01.nina.no/istsos/ -service=demo -device_type=templogger
+```
+
+Then you should see something like this in your `Procedures` tab:  
+**TODO: PICTURE WITH PROCEDURES**
+
+### New offerings and association with procedures
+
+Go to the `Offerings` tab.  
+**TODO: Picture with Off TAB**
+
+There just click `New` and fill it as you need to. In our case, we need to create `hoydegradient`, `lemenplott` and `templogstasjoner`.  
+For example `hoydegradient` offering import looks like this:  
+** TODO: Pictures WITH INSERTIONS OFFERINGS **
+
+After all three imports, you should see this:
+**TODO: Imported offs**
+
+Now the last thing before we can upload our measurings. Associate procedures with corresponding offerings. You can do it in the Offerings *undertab* Offering-procedure memberships. There just select your desired offering and using typical drag&drop technique move procedures from `Not members` to the left side. Which procedure is in which offering can be found again in [the example data](https://github.com/NINAnor/istSOS-support/tree/master/demo/demo-sample-service/Templogstasjoner%20Torino), procedures is presented as a folder in an offering directory. 
+
+Then you should see this in the Offerings *undertab*:  
+**TODO: FULLED OFFERINGS **
 
 ## Data upload
 
-------------------
-
-**TODO: Drop the rest**
-
-I want to upload ids and temperatures to the server `localhost/istsos/`, on
-service `myservice` and offering `temporary`. 
-
-### My sample data
-
-Repository cloned in `/home/user/workspace/`
-
-Data are saved here: `/home/user/Documents/myprocedure_20172807175100.csv`
-
-| timestamp                        | id | garbage | urn:ogc:def:parameter:x-istsos:1.0:meteo:air:temperature |
-|----------------------------------|----|---------|:--------------------------------------------------------:|
-| 2017-28-07T15:51:00.000000+01:00 | 1  | fox     |                           24.5                           |
-| 2017-28-07T16:51:00.000000+01:00 | 2  | moose   |                            25                            |
-| 2017-28-07T17:51:00.000000+01:00 | 3  | manatee |                           3.14                           |
-
-### Import
-
-#### Using shell script
-
+Finally, let's feed the server. For this final process, you do not need anything else than just run this command:
 ```
-cd /home/user/workspace/istSOS-support/
-bash import2istsos.sh file_path=/home/user/Documents/myprocedure_20172807175100.csv observation_columns=id,urn:ogc:def:parameter:x-istsos:1.0:meteo:air:temperature timestamp_column=timestamp timestamp_format=YYYY-MM-DDTHH:MM:SS.SSSSSS+HH:MM url=http://localhost/istsos service=myservice offering=temporary procedure=myprocedure
+python data2istsos.py -path="demo/demo-sample-service/" -device_type=templogger -url=http://ninistsos01.nina.no/istsos/ -service=demo -device_type=templogger -u -f
 ```
 
-Output: 
-```
-creating .dat from your file
-done
-
-uploading your .dat file on the server
-Offering: temporary
-Procedure: myprocedure
-myprocedure > Sensor Description successfully loaded
-myprocedure > GetObservation requested successfully executed
-Searching: /home/user/Documents/myprocedure_[0-9]*.dat
-Before insert ST: myprocedure
- > Begin: 2010-01-01T00:00:00+01:00
-   + End: 2017-31-12T23:59:59+01:00
-Insert ST: myprocedure
- > Begin: 2017-28-07T15:51:00+01:00
-   + End: 2017-28-07T17:51:00+01:00
- > Values: 3
- > Insert observation success: True
-```
-
-> **TIP:** You can also use `-d` flag, parameter `file_extension=csv` and
-`file_path=/home/user/Documents/myprocedure` to parse all `.csv` files
-beginning at `myprocedure` in the `Documents` folder.
-
-#### Using python scripts
-
-```
-python /home/user/workspace/istSOS-support/convert2dat.py -path=/home/user/Documents/myprocedure_20172807175100.csv -observation_columns=id,urn:ogc:def:parameter:x-istsos:1.0:meteo:air:temperature -timestamp_column=timestamp -timestamp_format=YYYY-MM-DDTHH:MM:SS.SSSSSS+HH:MM
-cd /usr/share/istsos/
-python scripts/csv2istsos.py -u http://localhost/istsos -s myservice -o temporary -p myprocedure -w /home/user/Documents/ -m 1000
-```
-
-Output: 
-```
-Offering: temporary
-Procedure: myprocedure
-myprocedure > Sensor Description successfully loaded
-myprocedure > GetObservation requested successfully executed
-Searching: /home/user/Documents/myprocedure_[0-9]*.dat
-Before insert ST: myprocedure
- > Begin: 2010-01-01T00:00:00+01:00
-   + End: 2017-31-12T23:59:59+01:00
-Insert ST: myprocedure
- > Begin: 2017-28-07T15:51:00+01:00
-   + End: 2017-28-07T17:51:00+01:00
- > Values: 3
- > Insert observation success: True
-```
-
-> **TIP:** You can also use `-d` flag, parameter `-file_extension=csv` and
-`-path=/home/user/Documents/myprocedure` in `convert2dat.py` to parse all
-`.csv`files beginning at `myprocedure` in the `Documents` folder.
+If there doesn't occur any error messages, everything ran smoothly. We are free to visualize or work with data [any way we want](https://github.com/NINAnor/istSOS-support/wiki/User-manual#yes-but-what-to-do-with-those-data).
