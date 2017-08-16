@@ -21,3 +21,10 @@ providing sensor observation data and even for some operations with them.
 [User manual](https://github.com/NINAnor/istSOS-support/wiki/User-manual)
 
 [Developer/Administrator manual](https://github.com/NINAnor/istSOS-support/wiki/Developer-manual)
+
+--------------------------------------------------
+
+## Would you like some place where you can try it?
+
+Just follow
+[this example](https://github.com/NINAnor/istSOS-support/wiki/Example).
