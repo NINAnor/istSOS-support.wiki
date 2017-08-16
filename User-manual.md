@@ -130,7 +130,7 @@ index file template prepared for NINA templogger service can be found
 Then, you just have to run the script with your own parameters (instead of
 asterisks):
 ```
-python procedures2istsos.py -path=* -url=* --help
+python procedures2istsos.py -path=* -url=* -service=* --help
 ```
 
 > **TIP:** Need help? Don't know what these parameters mean? No problem, just
@@ -141,7 +141,7 @@ run this command:
 
 Run python script with your own parameters (instead of asterisks):
 ```
-python data2istsos.py -path=* -device_type=* -url=* -u
+python data2istsos.py -path=* -device_type=* -url=* -service=* -u
 ```
 
 This command will upload all observations in your path to corresponding
