@@ -7,9 +7,12 @@
 Tools for importing data from a sensor directly on the istSOS server. 
 istSOS is a python based server for maintaining sensor observation services. 
 
-On istSOS you can manage and dispatch your sensor data with graphical user interface or through python scripts. istSOS works as a storage of your data as well as a medium for visualizing or analyzes. 
+On istSOS you can manage and dispatch your sensor data with graphical user
+interface or through python scripts. istSOS works as a storage of your data as
+well as a medium for visualizing or analyzes. 
 
-What does mean SOS? It's sensor observation service, an OGC format standard for providing sensor observation data and even for some operations with them.
+What does mean SOS? It's sensor observation service, an OGC format standard for
+providing sensor observation data and even for some operations with them.
 
 ----------------------------
 

@@ -3,14 +3,19 @@
 Tools for importing data from a sensor directly on the istSOS server. 
 istSOS is a python based server for maintaining sensor observation services. 
 
-On istSOS you can manage and dispatch your sensor data with graphical user interface or through python scripts. istSOS works as a storage of your data as well as a medium for visualizing or analyzes. 
+On istSOS you can manage and dispatch your sensor data with graphical user
+interface or through python scripts. istSOS works as a storage of your data as
+well as a medium for visualizing or analyzes. 
 
-What does mean SOS? It's sensor observation service, an OGC format standard for providing sensor observation data and even for some operations with them.
+What does mean SOS? It's sensor observation service, an OGC format standard for
+providing sensor observation data and even for some operations with them.
 
-SOS standard has very special vocabulary. So let's explain what all those strange words means:
+SOS standard has very special vocabulary. So let's explain what all those
+strange words means:
  * Service = Type of logger device (Temperatur logger, Moisture logger... )
  * Offering = Grouping unit for procedures (e.g. Project)
- * Procedure = Individual sensor or other individual device writing measurements
+ * Procedure = Individual sensor or other individual device writing
+measurements
 
 ------------------
 
@@ -25,43 +30,45 @@ A python based server for maintaining sensor observation services. On istSOS
 you can manage and dispatch your sensor data with graphical user interface or
 through python scripts. 
 
-See the project documentation [here](http://istsos.org/en/latest/doc/)[1]. 
+See the project documentation [here](http://istsos.org/en/latest/doc/)[1].
 
 ## PostgreSQL
 
 Object-relational database management system working with a database server. 
 
-See the project documentation [here](https://www.postgresql.org/docs/)[2]. 
+See the project documentation [here](https://www.postgresql.org/docs/)[2].
 
 ## PostGIS
 
 PostgreSQL support for geographic data. 
 
-See the project documentation [here](http://postgis.net/documentation/)[3]. 
+See the project documentation [here](http://postgis.net/documentation/)[3].
 
 ## pgAdmin
 
 Graphical user interface for PostgreSQL. 
 
-See the project documentation [here](https://www.pgadmin.org/docs/)[4]. 
+See the project documentation [here](https://www.pgadmin.org/docs/)[4].
 
 ## Apache
 
 Server providing HTTP services. 
 
-See the project documentation [here](https://httpd.apache.org/docs/)[5]. 
+See the project documentation [here](https://httpd.apache.org/docs/)[5].
 
 ## libapache2-mod-wsgi
 
-Python WSGI (interface between web server software and web applications) module for Apache. 
+Python WSGI (interface between web server software and web applications) module
+for Apache.
 
-See the project documentation [here](https://packages.debian.org/wheezy/libapache2-mod-wsgi)[6]. 
+See the project documentation
+[here](https://packages.debian.org/wheezy/libapache2-mod-wsgi)[6].
 
 ## psycopg2
 
 Python interface for PostgreSQL.
 
-See the project documentation [here](http://initd.org/psycopg/docs/)[7]. 
+See the project documentation [here](http://initd.org/psycopg/docs/)[7].
 
 --------------------------
 
@@ -71,11 +78,13 @@ Manuals are written for Linux OS.
 
 ## Data format
 
-Your data are expected to come in some format and architecture. If you think your format should be also supported and you can't retype your data into supported format, please feel free to open an issue for that. 
+Your data are expected to come in some format and architecture. If you think
+your format should be also supported and you cannot retype your data into
+supported format, please feel free to open an issue for that. 
 
 ### Data structure:
 ```
-service  
+service
 │
 └───service offering location
 │   └───procedure
@@ -83,7 +92,7 @@ service
 │       │   SD201701.SWD
 │       │   SD201702.SWD
 │       │   ...
-│   
+│
 └───service offering location
     └───procedure
         │   INDEX.SWD
@@ -101,12 +110,15 @@ service offering location
         │   ...
 ```
 
-> **NOTE:** If your location is more than one word, please divide them with spaces or minuses.  
-> **NOTE:** The name SD2017.SWD is not required. It is required only to hold this structure of data archiving. 
+> **NOTE:** If your location is more than one word, please divide them with
+spaces or minuses.  
+> **NOTE:** The name SD2017.SWD is not required. It is required only to hold
+this structure of data archiving. 
 
 ### INDEX file
 
-If using templogger device, your data should contain also `INDEX.SWD`. The contain of this file should look similar to this:
+If using templogger device, your data should contain also `INDEX.SWD`. The
+contain of this file should look similar to this:
 ```
 SIGN ObservedPropertyName (unit of measuring)
 ```
@@ -128,13 +140,15 @@ T2	Temperature (*F)	RH (%)
 2011-11-01 07:31	40,5	109,9
 ```
 
-> **NOTE:** The first mark (T2) is a name of the procedure (must correspond with a folder name where it is located).  
+> **NOTE:** The first mark (T2) is a name of the procedure (must correspond
+with a folder name where it is located).  
 > **NOTE:** You can use dot or commas as a decimal point.  
 > **NOTE:** Tabulators are used as delimiters. 
 
 ## Clone this repository
 
-To use these tools, you have to clone this repository to your machine, it means make a copy of this repository on your local computer.
+To use these tools, you have to clone this repository to your machine, it means
+make a copy of this repository on your local computer.
 
 It can be done by one simple command ran from your desired folder:
 ```
@@ -146,17 +160,28 @@ Go to the new directory `istSOS-support`. Mostly:
 cd istSOS-support
 ```
 
-Then you can run freely all the scripts from this place. 
+Then you can run freely all the scripts from this place.
 
 ## Make your server prepared for the data
 
-Before you start your data loading, you have to make your server prepared for them. It means that you need some server, some service(s) on that server, some offering(s) in those services and procedure(s) in those offerings. 
+Before you start your data loading, you have to make your server prepared for
+them. It means that you need some server, some service(s) on that server, some
+offering(s) in those services and procedure(s) in those offerings.
 
-You have to do it manually in the web interface (or most of that). The best way is to follow [the official istSOS manual](http://istsos.org/en/latest/doc/services.html)[8]. Or it is at least the best way until you get to the procedures registration, because this step can be done in much faster way using automatized python scripts. 
+You have to do it manually in the web interface (or most of that). The best way
+is to follow
+[the official istSOS manual](http://istsos.org/en/latest/doc/services.html)[8].
+Or it is at least the best way until you get to the procedures registration,
+because this step can be done in much faster way using automatized python
+scripts. 
 
-For procedures registration with `procedures2istsos`, you have to have prepare an geometry index file for procedures and procedures themselves. One geometry index file template prepared for NINA templogger service can be found [here in the repository](https://github.com/NINAnor/istSOS-support/blob/master/metadata/geometry_index.csv). 
+For procedures registration with `procedures2istsos`, you have to have prepare
+an geometry index file for procedures and procedures themselves. One geometry
+index file template prepared for NINA templogger service can be found
+[here in the repository](https://github.com/NINAnor/istSOS-support/blob/master/metadata/geometry_index.csv). 
 
-Then, you just have to run the script with your own parameters (instead of asterisks):
+Then, you just have to run the script with your own parameters (instead of
+asterisks):
 ```
 python procedures2istsos.py -path=* -url=* --help
 ```
@@ -172,7 +197,8 @@ Run python script with your own parameters (instead of asterisks):
 python data2istsos.py -path=* -device_type=* -url=* -u
 ```
 
-This command will upload all observations in your path to corresponding procedures on your server.
+This command will upload all observations in your path to corresponding
+procedures on your server.
 
 If you got messages saying  `> Insert observation success: True`, your
 data were imported and everything was OK. 
@@ -185,13 +211,15 @@ run this command:
 
 ## The slower method or what are intermediate steps?
 
-Firstly, you have to convert your observations into `.dat` files. Simply run this python script with your own parameters (instead of asterisks):
+Firstly, you have to convert your observations into `.dat` files. Simply run
+this python script with your own parameters (instead of asterisks):
 ```
 python convert2dat.py -path=* -timestamp_column=* -timestamp_format=* -d -t
 ```
 
 If there is no warning message, your data were converted into istSOS
-acceptable format in `.dat` file in the same directory as your original file was.
+acceptable format in `.dat` file in the same directory as your original file
+was.
 
 Now go to the istSOS directory. Mostly: 
 ```
@@ -208,8 +236,8 @@ data were imported and everything was OK.
 
 > **NOTE:** A `.dat` file(s) was (were) created in your file directory. If you
 wish to delete it, you have to do it yourself.  
-> **NOTE:** This method can parse only one directory, without subdirectories. To
-save time, it is recommended to use the first way.  
+> **NOTE:** This method can parse only one directory, without subdirectories.
+To save time, it is recommended to use the first way.  
 > **TIP:** Need help? Don't know what these parameters mean? No problem, just
 run one of these commands:
 ```python convert2dat.py --help``` or
@@ -230,7 +258,8 @@ using the
 You can also visualize them with more advanced approach - adjust maps according
 to your needs following
 [this manual](http://istsos.org/en/latest/doc/mapping.html)[10] or you can get
-modified observations like [here](http://istsos.org/en/latest/doc/getobs.html)[11].
+modify observations like
+[here](http://istsos.org/en/latest/doc/getobs.html)[11].
 
 Everything offer also aggregations and other data management.
 
@@ -262,11 +291,13 @@ Import an offering as a set of raster maps for each timestamp:
 ```
 r.in.sos url=* output=* offering=*
 ```
-Import an offering as spatio temporal vector dataset for each observed property:
+Import an offering as spatio temporal vector dataset for each observed
+property:
 ```
 t.vect.in.sos url=* output=* offering=*
 ```
-Import an offering as spatio temporal raster dataset for each observed property:
+Import an offering as spatio temporal raster dataset for each observed
+property:
 ```
 t.rast.in.sos url=* output=* offering=*
 ```
@@ -285,7 +316,9 @@ other format and work with them for example in QGIS).
 
 # Example:
 
-Still not sure how to use it? Or do you just want to see some example? No problem, just visit [the example page](https://github.com/NINAnor/istSOS-support/wiki/Example). 
+Still not sure how to use it? Or do you just want to see some example? No
+problem, just visit
+[the example page](https://github.com/NINAnor/istSOS-support/wiki/Example).
 
 --------------
 
