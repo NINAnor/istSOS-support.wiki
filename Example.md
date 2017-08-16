@@ -44,7 +44,10 @@ You can create new service on the address
 [http://ninistsos01.nina.no/istsos/admin/](http://ninistsos01.nina.no/istsos/admin/).
 Just enter, go to the `New service` tab and insert name `demo` and a desired
 EPSG (`32632` for Norway). Then you should see this in the status tab:  
-**TODO: PICTURE WITH SERVICE **
+[[images/istsos-demo-service.png]]
+
+> **NOTE:** If you can see the `demo` offering even before you start, just go
+to the `Delete service` tab and delete it or you can create another.
 
 ### Procedures upload
 
@@ -53,12 +56,13 @@ make the server ready for them.
 
 From the `services` combobox choose the desired service (`demo`) and go to the
 `Observed properties` tab.  
-**TODO: Picture with ObsProp TAB**
+[[images/istsos-demo-obsprop-tab.png]]
 
 There just click `New` and fill it as you need to. In our case, we need to
 create `Temperature` and `RH` properties (you can find them in  `INDEX.SWD`
 files).  
-**TODO: PICTURES WITH INSERTIONS**
+[[images/istsos-demo-obsprop-temp.png]]  
+[[images/istsos-demo-obsprop-rh.png]]
 
 Now you can finally import your procedures.  
 Just run this command:
@@ -67,20 +71,20 @@ python procedures2istsos.py -path=demo/demo-sample-service/ -url=http://ninistso
 ```
 
 Then you should see something like this in your `Procedures` tab:  
-**TODO: PICTURE WITH PROCEDURES**
+[[images/istsos-demo-procedures.png]]
 
 ### New offerings and association with procedures
 
 Go to the `Offerings` tab.  
-**TODO: Picture with Off TAB**
+[[images/istsos-demo-off-tab.png]]
 
 There just click `New` and fill it as you need to. In our case, we need to
 create `hoydegradient`, `lemenplott` and `templogstasjoner`.  
 For example `hoydegradient` offering import looks like this:  
-** TODO: Pictures WITH INSERTIONS OFFERINGS **
+[[images/istsos-demo-off1.png]]
 
 After all three imports, you should see this:
-**TODO: Imported offs**
+[[images/istsos-demo-off-done.png]]
 
 Now the last thing before we can upload our measurings. Associate procedures
 with corresponding offerings. You can do it in the Offerings *undertab*
@@ -91,7 +95,7 @@ left side. Which procedure is in which offering can be found again in
 procedures is presented as a folder in an offering directory.
 
 Then you should see this in the Offerings *undertab*:  
-**TODO: FULLED OFFERINGS **
+[[images/istsos-demo-off-fulled.png]]
 
 ## Data upload
 
