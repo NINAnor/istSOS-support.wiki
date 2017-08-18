@@ -81,7 +81,7 @@ Go to the `Offerings` tab.
 There just click `New` and fill it as you need to. In our case, we need to
 create `hoydegradient`, `lemenplott` and `templogstasjoner`.  
 For example `hoydegradient` offering import looks like this:  
-[[images/istsos-demo-off1.png]]
+[[images/istsos-demo-off-1.png]]
 
 After all three imports, you should see this:
 [[images/istsos-demo-off-done.png]]
