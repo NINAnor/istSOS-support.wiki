@@ -14,6 +14,22 @@ Objective of the project is to
  that handle data formats of the devices used in NINA and that allow to add the data directly to the istSOS 
  installation 
  
+Thus, in the infrastructure project both
+ - Tools for importing data from a sensor directly on the istSOS server
+ - and examples for data retrieval, analyses and visualisation
+ - as well as documentation for solutions
+are developed.
+
+
+Once the data is loaded to istSOS, it can be fetched directly into (amongst others)
+ - QGIS
+ - GRASS GIS
+ - Cran R
+ - Python
+Examples for those are under development.
+Furthermore, it can be accessed via web browser in the admin interface of istSOS, or 
+data can be embedded in e.g. project web pages ...
+
 
 ## What's that? 
 
