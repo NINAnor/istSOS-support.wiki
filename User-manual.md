@@ -7,11 +7,11 @@ On istSOS you can manage and dispatch your sensor data with graphical user
 interface or through python scripts. istSOS works as a storage of your data as
 well as a medium for visualizing or analyzes. 
 
-What does mean SOS? It's sensor observation service, an OGC format standard for
-providing sensor observation data and even for some operations with them.
+What does mean SOS? It's Sensor Observation Service, an internation OGC format 
+standard for providing sensor observation data and even for some operations with them.
 
-SOS standard has very special vocabulary. So let's explain what all those
-strange words means:
+SOS standard has very special vocabulary. So let's explain how the SOS vocabulary
+can be translated into real life in NINA:
  * Service = Type of logger device (Temperatur logger, Moisture logger... )
  * Offering = Grouping unit for procedures (e.g. Project)
  * Procedure = Individual sensor or other individual device writing
