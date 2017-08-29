@@ -123,16 +123,15 @@ service
 │
 └───service offering location
 │   └───offering
-│       │   AM-101.xls
-│       │   AM-102.xls
-│       │   AM-104.xls
+│       │   PROCEDURE.xls
+│       │   PROCEDURE.xls
+│       │   PROCEDURE.xls
 │       │   ...
 │
 └───service offering location
     └───offering
-        │   AM-301.xls
-        │   AM-302.xls
-        │   AM-303.xls
+        │   PROCEDURE.xls
+        │   PROCEDURE.xls
         │   ...
 ```  
 
