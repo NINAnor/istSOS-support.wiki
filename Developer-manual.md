@@ -83,6 +83,8 @@ your format should be also supported and you cannot retype your data into
 supported format, please feel free to open an issue for that. 
 
 ### Data structure:
+
+#### templogger example
 ```
 service
 │
@@ -114,6 +116,25 @@ service offering location
 spaces or minuses.  
 > **NOTE:** The name SD2017.SWD is not required. It is required only to hold
 this structure of data archiving. 
+
+#### TOV example
+```
+service
+│
+└───service offering location
+│   └───offering
+│       │   AM-101.xls
+│       │   AM-102.xls
+│       │   AM-104.xls
+│       │   ...
+│
+└───service offering location
+    └───offering
+        │   AM-301.xls
+        │   AM-302.xls
+        │   AM-303.xls
+        │   ...
+```  
 
 ### INDEX file
 
