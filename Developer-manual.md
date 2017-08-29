@@ -136,6 +136,10 @@ service
         │   ...
 ```  
 
+> **NOTE:** If your location is more than one word, please divide them with
+spaces or minuses.  
+> **NOTE:** The name PROCEDURE.xls is required. 
+
 ### INDEX file
 
 If using templogger device, your data should contain also `INDEX.SWD`. The
