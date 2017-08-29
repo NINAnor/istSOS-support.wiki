@@ -7,10 +7,11 @@ In a Research infrastructure project, NINA started to adopt the [Open Geospatial
 standard for [Sensor Observation Services (SOS)](), supported by Ondrej Pesek, an ERASMUS+ student from CTU Prague.
 
 Objective of the project is to 
- - setup and configure [istSOS](http://istsos.org)
+ - setup and configure [istSOS](http://istsos.org)  
  [istSOS](http://istsos.org) is an Open Source Software for maintaining Sensor Observation Services (SOS). 
  [istSOS](http://istsos.org) is written in Python
- - add tools which further simplify the management of sensor data. Here, Ondrej develops taylormade scripts
+ - add tools which further simplify the management of sensor data  
+Here, Ondrej develops taylormade scripts
  that handle data formats of the devices used in NINA and that allow to add the data directly to the istSOS 
  installation 
  
