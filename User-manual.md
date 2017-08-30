@@ -30,6 +30,8 @@ your format should be also supported and you can't retype your data into
 supported format, please feel free to open an issue for that. 
 
 ### Data structure:
+
+#### templogger example
 ```
 service
 │
@@ -39,14 +41,14 @@ service
 │       │   SD201701.SWD
 │       │   SD201702.SWD
 │       │   ...
-│ 
+│
 └───service offering location
     └───procedure
         │   INDEX.SWD
         │   SD201701.SWD
         │   SD201702.SWD
         │   ...
-```
+```  
 or just
 ```
 service offering location
@@ -62,9 +64,31 @@ spaces or minuses.
 > **NOTE:** The name SD2017.SWD is not required. It is required only to hold
 this structure of data archiving. 
 
+#### TOV example
+```
+service
+│
+└───service offering location
+│   └───offering
+│       │   PROCEDURE.xls
+│       │   PROCEDURE.xls
+│       │   PROCEDURE.xls
+│       │   ...
+│
+└───service offering location
+    └───offering
+        │   PROCEDURE.xls
+        │   PROCEDURE.xls
+        │   ...
+```  
+
+> **NOTE:** If your location is more than one word, please divide them with
+spaces or minuses.  
+> **NOTE:** The name of file in format PROCEDURE.xls is required. 
+
 ### INDEX file
 
-If using templogger device, your data should contain also `INDEX.SWD`. The
+If using `templogger` device, your data should contain also `INDEX.SWD`. The
 contain of this file should look similar to this:
 ```
 SIGN ObservedPropertyName (unit of measuring)
