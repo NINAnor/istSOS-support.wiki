@@ -139,20 +139,6 @@ service
 spaces or minuses.  
 > **NOTE:** The name of file in format PROCEDURE.xls is required. 
 
-### INDEX file
-
-If using `templogger` device, your data should contain also `INDEX.SWD`. The
-contain of this file should look similar to this:
-```
-SIGN ObservedPropertyName (unit of measuring)
-```
-
-For example:
-```
-TMP Temperature (*F)
-HMD RH (%)
-```
-
 ### Observations file example
 
 #### templogger example
@@ -173,6 +159,22 @@ with a folder name where it is located).
 > **NOTE:** Tabulators are used as delimiters. 
 
 #### TOV example
+
+[[images/example-xls.png]]
+
+### INDEX file
+
+If using `templogger` device, your data should contain also `INDEX.SWD`. The
+contain of this file should look similar to this:
+```
+SIGN ObservedPropertyName (unit of measuring)
+```
+
+For example:
+```
+TMP Temperature (*F)
+HMD RH (%)
+```
 
 ## Clone this repository
 
@@ -212,18 +214,20 @@ index file template prepared for NINA templogger service can be found
 Then, you just have to run the script with your own parameters (instead of
 asterisks):
 ```
-python procedures2istsos.py -path=* -url=* -service=* --help
+python procedures2istsos.py -path=* -device_type=* -url=* -service=* --help
 ```
 
 > **TIP:** Need help? Don't know what these parameters mean? No problem, just
 run this command:
 ```python procedures2istsos.py --help```
+> **NOTE:** In case your service is restricted, you have to define also
+parameters `-username=* -password=*`
 
 ## The quick method: using data2istsos
 
 Run python script with your own parameters (instead of asterisks):
 ```
-python data2istsos.py -path=* -device_type=* -url=* -service=* -u
+python data2istsos.py -path=* -device_type=* -url=* -service=* -u -f
 ```
 
 This command will upload all observations in your path to corresponding
@@ -232,19 +236,23 @@ procedures on your server.
 If you got messages saying  `> Insert observation success: True`, your
 data were imported and everything was OK. 
 
-> **NOTE:** A `.dat` files were created in your file directories. If you
-don't wish to preserve them, just use `-f` flag.  
 > **TIP:** Need help? Don't know what these parameters mean? No problem, just
 run this command:
-```python data2istsos.py --help```
+```python data2istsos.py --help```  
+> **NOTE:** A `.dat` files were created as intermediates in your file
+directories and they were deleted. If you wish to preserve them, don't use
+`-f` flag.  
+> **NOTE:** In case your service is restricted, you have to define also
+parameters `-username=* -password=*`
 
 ## The slower method or what are intermediate steps?
 
 Firstly, you have to convert your observations into `.dat` files. Simply run
 this python script with your own parameters (instead of asterisks):
 ```
-python convert2dat.py -path=* -timestamp_column=* -timestamp_format=* -d -t
+python convert2dat.py -path=* -file_extension=* -timestamp_column=* -timestamp_format=* -d
 ```
+> **NOTE:** If you are using `templogger` device, you should use `-t` flag
 
 If there is no warning message, your data were converted into istSOS
 acceptable format in `.dat` file in the same directory as your original file
