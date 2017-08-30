@@ -137,11 +137,11 @@ service
 
 > **NOTE:** If your location is more than one word, please divide them with
 spaces or minuses.  
-> **NOTE:** The name PROCEDURE.xls is required. 
+> **NOTE:** The name of file in format PROCEDURE.xls is required. 
 
 ### INDEX file
 
-If using templogger device, your data should contain also `INDEX.SWD`. The
+If using `templogger` device, your data should contain also `INDEX.SWD`. The
 contain of this file should look similar to this:
 ```
 SIGN ObservedPropertyName (unit of measuring)
@@ -154,6 +154,9 @@ HMD RH (%)
 ```
 
 ### Observations file example
+
+#### templogger example
+
 ```
 T2	Temperature (*F)	RH (%)
 	*F	%
@@ -168,6 +171,8 @@ T2	Temperature (*F)	RH (%)
 with a folder name where it is located).  
 > **NOTE:** You can use dot or commas as a decimal point.  
 > **NOTE:** Tabulators are used as delimiters. 
+
+#### TOV example
 
 ## Clone this repository
 
