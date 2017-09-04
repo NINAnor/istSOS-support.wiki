@@ -17,6 +17,10 @@ can be translated into real life in NINA:
  * Procedure = Individual sensor or other individual device writing
 measurements
 
+
+Some additional sources for further server configuration / optimization:
+- implementation of an [istSOS proxy](https://www.int-arch-photogramm-remote-sens-spatial-inf-sci.net/XLII-4-W2/155/2017/isprs-archives-XLII-4-W2-155-2017.pdf)
+
 ------------------
 
 # Getting started
