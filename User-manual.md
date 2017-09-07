@@ -204,25 +204,9 @@ sos4R allows to fetch data of interest from a Sensor Observation Service as a "d
 directly into an R session. There you can apply all thinkable functions on the data and further 
 automatize data utilisation.
 
-As an inspiration and starting point for specific R scrips see the RMarkdown code below.
+As an inspiration and starting point for specific R scrips see the R code below.
 
-```---
-title: "SOS to R"
-author: "Stefan Blumentrath"
-date: "09/04/2017"
-output:
-  pdf_document: default
-  html_document: default
----
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
-
-## Load library and define Service URL
-
-
-```{r settings}
+```## Load library and define Service URL
 install.packages("devtools")
 devtools::install_github("52North/sos4R", ref = "dev")
 install.packages('lubridate')
