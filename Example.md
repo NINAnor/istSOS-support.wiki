@@ -67,7 +67,7 @@ files).
 Now you can finally import your procedures.  
 Just run this command:
 ```
-python procedures2istsos.py -path=demo/demo-sample-service/ -url=http://ninistsos01.nina.no/istsos/ -service=demo -device_type=templogger
+python procedures2istsos.py -path=demo/demo-sample-service/ -url=http://ninistsos01.nina.no/istsos/ -service=demo -device_type=templogger -geometry_index=metadata/geometry_index_templogger.csv 
 ```
 
 Then you should see something like this in your `Procedures` tab:  
