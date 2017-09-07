@@ -197,6 +197,20 @@ cd istSOS-support
 
 Then you can run freely all the scripts from this place.
 
+## Create the geomerty index file if you don't have it yet
+
+Because procedures are located somewhere in the field, you have to provide
+the geometry index file connecting procedures names with their coordinates
+and crs.
+
+You can do it by running this script with your own parameters (instead of
+asterisks):
+```
+python insert2geometryindex.py -gpx_path=* -index_file=*
+```
+> **NOTE:** This script should be run in python 3, because it uses some
+special libraries.
+
 ## Make your server prepared for the data
 
 Before you start your data loading, you have to make your server prepared for
