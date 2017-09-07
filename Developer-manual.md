@@ -220,7 +220,10 @@ run this command:
 
 If you are not using the GPX format, you have to create this CSV manually.
 Here is an example if the structure:  
-**TODO: PICTURE FROM CSV**
+[[images/geometry-index.png]]
+
+> **NOTE:** For data mostly used in NINA, you don't have to modify these files.
+For TOV and Templogger sensors, these geometry files are provided.
 
 ## Make your server prepared for the data
 
