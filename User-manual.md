@@ -200,9 +200,13 @@ analyzes?
 
 ## Using R and the sos4R package
 
-sos4R allows to fetch data of interest from a Sensor Observation Service as a "data frame"
-directly into an R session. There you can apply all thinkable functions on the data and further 
-automatize data utilisation.
+[sos4R](https://cran.r-project.org/web/packages/sos4R/) allows to fetch data of interest from a 
+Sensor Observation Service as a "data frame" directly into an R session.
+
+> **Note:** Many thanks to [Daniel Nüst](http://www.uni-muenster.de/Geoinformatics/en/institute/staff/index.php/35/Daniel_N%C3%BCst) 
+from University of Münster for making sos4R work for us with quick fixes in the client code
+
+In R you can of course apply all thinkable functions on the data and further automatize data utilisation.
 
 As an inspiration and starting point for specific R scrips see the R code below.
 
