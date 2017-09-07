@@ -140,6 +140,34 @@ cd istSOS-support
 
 Then you can run freely all the scripts from this place. 
 
+## Create the geometry index file
+
+Because procedures are located somewhere in the field, you have to provide
+the geometry index file connecting procedures names with their coordinates
+and crs.
+
+This geometry index file can be automatically created using script. It
+converts your GPX file into the accesable CSV. If your CSV already exists,
+this script will update it with procedures that were not imported yet. 
+
+You can do it by running this script with your own parameters (instead of
+asterisks):
+```
+python insert2geometryindex.py -gpx_path=* -index_file=*
+```
+> **NOTE:** This script should be run in python 3, because it uses some
+special libraries.  
+> **TIP:** Need help? Don't know what these parameters mean? No problem, just
+run this command:
+```python procedures2istsos.py --help```
+
+If you are not using the GPX format, you have to create this CSV manually.
+Here is an example if the structure:  
+[[images/geometry-index.png]]
+
+> **NOTE:** For data mostly used in NINA, you don't have to modify these files.
+For TOV and Templogger sensors, these geometry files are provided.
+
 ## Make your server prepared for the data
 
 Before you start your data loading, you have to make your server prepared for
