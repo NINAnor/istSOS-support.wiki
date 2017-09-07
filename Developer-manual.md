@@ -125,15 +125,15 @@ this structure of data archiving.
 ```
 service
 │
-└───service offering location
-│   └───offering
+└───offering
+    └───folders-by-years
 │       │   PROCEDURE.xls
 │       │   PROCEDURE.xls
 │       │   PROCEDURE.xls
 │       │   ...
 │
-└───service offering location
-    └───offering
+└───offering
+    └───folders-by-years
         │   PROCEDURE.xls
         │   PROCEDURE.xls
         │   ...
