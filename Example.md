@@ -102,7 +102,7 @@ Then you should see this in the Offerings *undertab*:
 Finally, let's feed the server. For this final process, you do not need
 anything else than just run this command:
 ```
-python data2istsos.py -path=demo/demo-sample-service/ -device_type=templogger -url=http://ninistsos01.nina.no/istsos/ -service=demo -device_type=templogger -u -f
+python data2istsos.py -path=demo/demo-sample-service/ -device_type=templogger -url=http://ninistsos01.nina.no/istsos/ -service=demo -device_type=templogger -geometry_index=metadata/geometry_index_templogger.csv -u -f
 ```
 
 If there doesn't occur any error messages, everything ran smoothly. We are free
