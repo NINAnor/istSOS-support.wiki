@@ -247,9 +247,11 @@ library('lubridate')
 
 ### Connect to server
 mySOS <- SOS(url = "http://istsos.org/istsos/demo", binding = "KVP")
+### Have to further update the script to work with NINA demo:
+# mySOS <- SOS(url = "http://ninistsoso1/istsos/demo", binding = "KVP")
 
-### Cannot connect to our server (port 80: Timed out) 
-# mySOS <- SOS(url = "http://ninsrv16/istsos/tovvegetation", binding = "KVP")
+### For SOS servers with limited access one has to provide username and password like this
+# mySOS <- SOS(url = "http://ninsrv16/istsos/tovvegetation", binding = "KVP", , curlOptions = list(userpwd = "user:password"))
 
 
 ## Get Server configuration
