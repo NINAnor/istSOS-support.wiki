@@ -8,10 +8,11 @@ interface or through python scripts. istSOS works as a storage of your data as
 well as a medium for visualizing or analyzes. 
 
 What does mean SOS? It's Sensor Observation Service, an internation OGC format 
-standard for providing sensor observation data and even for some operations with them.
+standard for providing sensor observation data and even for some operations
+with them.
 
-SOS standard has very special vocabulary. So let's explain how the SOS vocabulary
-can be translated into real life in NINA:
+SOS standard has very special vocabulary. So let's explain how the SOS
+vocabulary can be translated into real life in NINA:
  * Service = Type of logger device (Temperatur logger, Moisture logger... )
  * Offering = Grouping unit for procedures (e.g. Project)
  * Procedure = Individual sensor or other individual device writing
@@ -228,15 +229,19 @@ analyzes?
 
 ## Using R and the sos4R package
 
-[sos4R](https://cran.r-project.org/web/packages/sos4R/) allows to fetch data of interest from a 
-Sensor Observation Service as a "data frame" directly into an R session.
+[sos4R](https://cran.r-project.org/web/packages/sos4R/) allows to fetch data of
+interest from a Sensor Observation Service as a "data frame" directly into an
+R session.
 
 > **Note:** Many thanks to [Daniel Nüst](http://www.uni-muenster.de/Geoinformatics/en/institute/staff/index.php/35/Daniel_N%C3%BCst) 
-from University of Münster for making sos4R work for us with quick fixes in the client code
+from University of Münster for making sos4R work for us with quick fixes in
+the client code
 
-In R you can of course apply all thinkable functions on the data and further automatize data utilisation.
+In R you can of course apply all thinkable functions on the data and further
+automatize data utilisation.
 
-As an inspiration and starting point for specific R scrips see the R code below.
+As an inspiration and starting point for specific R scrips see the R code
+below.
 
 ```## Load library and define Service URL
 install.packages("devtools")
