@@ -320,6 +320,106 @@ run one of these commands:
 You can just store them. Or you can do some analyzes above them. How? And which
 analyzes?
 
+## Using R and the sos4R package
+
+[sos4R](https://cran.r-project.org/web/packages/sos4R/) allows to fetch data of
+interest from a Sensor Observation Service as a "data frame" directly into an
+R session.
+
+> **Note:** Many thanks to [Daniel Nüst](http://www.uni-muenster.de/Geoinformatics/en/institute/staff/index.php/35/Daniel_N%C3%BCst)
+from University of Münster for making sos4R work for us with quick fixes in
+the client code
+
+In R you can of course apply all thinkable functions on the data and further
+automatize data utilisation.
+
+As an inspiration and starting point for specific R scrips see the R code
+below.
+
+```## Load library and define Service URL
+install.packages("devtools")
+devtools::install_github("52North/sos4R", ref = "dev")
+install.packages('lubridate')
+library(sos4R)
+library('lubridate')
+
+### Connect to server
+mySOS <- SOS(url = "http://istsos.org/istsos/demo", binding = "KVP")
+### Have to further update the script to work with NINA demo:
+# mySOS <- SOS(url = "http://ninistsoso1/istsos/demo", binding = "KVP")
+
+### For SOS servers with limited access one has to provide username and password like this
+# mySOS <- SOS(url = "http://ninsrv16/istsos/tovvegetation", binding = "KVP", , curlOptions = list(userpwd = "user:password"))
+
+
+## Get Server configuration
+getObsFormat <- sosResponseFormats(mySOS)$GetObservation[[1]]
+getObsFormat
+descSensFormat <- sosResponseFormats(mySOS)$DescribeSensor[[1]]
+descSensFormat
+
+# sosResponseFormats(mySOS)$DescribeSensor returns NULL
+
+
+## Find offering of interest
+offer <- summary(sosOfferings(mySOS)[[4]])
+# Boundig box is NULL, see: https://github.com/istSOS/istsos2/issues/21
+offer
+
+## Get list of contained procedures / sensors
+proc <- sosProcedures(obj = mySOS)[[4]]
+proc
+
+# Get information about procedure (sensor)
+mySensor <- describeSensor(sos = mySOS
+                           , procedure = sosProcedures(obj = mySOS)[[4]]
+                           , outputFormat = 'text%2Fxml%3Bsubtype%3D"sensorML%2F1.0.1"'
+                           , verbose=TRUE
+                           )
+# Gives currently a warning
+
+# Create time period
+tPeriod <- sosCreateEventTimeList(
+time = sosCreateTimePeriod(
+sos = mySOS,
+begin = as.POSIXlt('2014-5-1 00:00:00'),
+end = as.POSIXlt('2014-12-4 00:00:00')))
+
+# Get observations
+observation <- sosResult(getObservation(sos = mySOS
+, observedProperty = sosObservedProperties(mySOS)[[4]]
+, offering = sosOfferings(mySOS)[[4]]
+, procedure = sosProcedures(mySOS)[[4]]
+#, srsName = '4326'
+, responseFormat = getObsFormat
+, eventTime = tPeriod
+, verbose = TRUE
+))
+
+# Summarize result
+summary(observation)
+
+# Plot raw data
+plot(observation)
+
+# Plot observed property aggreated by Day of the Year
+plot(aggregate(air.rainfall ~ yday(Time), observation, FUN = sum), xlab='', ylab='Precipitation')
+
+# Plot observed property aggregated by Date
+plot(aggregate(air.rainfall ~ as.Date(Time), observation, FUN = sum), xlab='', ylab='Precipitation')
+
+# Plot observed property aggregated by Day
+plot(aggregate(air.rainfall ~ day(Time), observation, FUN = sum), xlab='', ylab='Precipitation')
+
+# Plot observed property aggregated by Week
+plot(aggregate(air.rainfall ~ week(Time), observation, FUN = sum), xlab='', ylab='Precipitation')
+# Add lines to plot
+lines(aggregate(air.rainfall ~ week(Time), observation, FUN = sum), xlab='', ylab='Precipitation')
+
+# Plot observed property aggregated by month
+plot(aggregate(air.rainfall ~ month(Time), observation, FUN = sum), xlab='', ylab='Precipitation')
+```
+
 ## Using istSOS
 
 You can visualize your data on the istSOS server in the form of charts or maps
