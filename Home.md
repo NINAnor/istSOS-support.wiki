@@ -11,7 +11,8 @@ supported by Ondrej Pesek, an ERASMUS+ student from CTU Prague.
 Objective of the project is to 
  - setup and configure [istSOS](http://istsos.org)
  [istSOS](http://istsos.org) is an Open Source Software for maintaining Sensor
- Observation Services (SOS). [istSOS](http://istsos.org) is written in Python
+Observation Services (SOS).
+ [istSOS](http://istsos.org) is written in Python
  - add tools which further simplify the management of sensor data esp. for
  loading data to istSOS
 
