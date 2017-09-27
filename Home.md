@@ -47,10 +47,13 @@ istSOS, e.g. http://ninistsos01/istsos/admin or data can be embedded in
 e.g. project web pages using numerous libraries/languages:
  - [VistSOS](https://github.com/istSOS/VistSOS) - The istSOS Data Visualization
  Framework
- - [php](https://github.com/suryakant54321/php_istSOS_client)
+ - [SensorWidgets](https://github.com/oscarfonts/sensor-widgets) - Configurable 
+graphical components for your SOS sensor data. 100% Javascript
+ - [php](https://github.com/suryakant54321/php_istSOS_client) - a basic PHP implementation for accessing istSOS server through http get requests
  - [sos-js](https://github.com/52North/sos-js) - Javascript library to browse,
  visualise, and access, data from an OGC Sensor Observation Service
 
+All these libraries are Open Source, of course!
 
 ## What's that? 
 
