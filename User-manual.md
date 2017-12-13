@@ -256,7 +256,7 @@ mySOS <- SOS(url = "http://istsos.org/istsos/demo", binding = "KVP")
 # mySOS <- SOS(url = "http://ninistsoso1/istsos/demo", binding = "KVP")
 
 ### For SOS servers with limited access one has to provide username and password like this
-# mySOS <- SOS(url = "http://ninsrv16/istsos/tovvegetation", binding = "KVP", , curlOptions = list(userpwd = "user:password"))
+# mySOS <- SOS(url = "http://ninsrv16/istsos/tovvegetation", binding = "KVP", curlOptions = c(userpwd = "user:password"))
 
 
 ## Get Server configuration
